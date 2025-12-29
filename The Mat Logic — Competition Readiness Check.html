@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<!-- saved from url=(0048)file:///Users/corinnez/Downloads/index.html.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>The Mat Logic — Competition Readiness Check</title>
+  <meta name="description" content="A calm pre-competition decision tool for BJJ athletes.">
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --text:#ececf2;
+      --muted:#a6a6b3;
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+      --shadow2: 0 8px 22px rgba(0,0,0,.35);
+      --radius:18px;
+      --max: 860px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      --good:#aaffd2;
+      --warn:#ffd6a6;
+      --bad:#ffb0b0;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 650px at 35% -20%, rgba(170,255,210,0.10), transparent 60%),
+        radial-gradient(1000px 700px at 120% 10%, rgba(255,255,255,0.06), transparent 60%),
+        radial-gradient(900px 600px at -20% 85%, rgba(255,214,166,0.06), transparent 55%),
+        var(--bg);
+    }
+
+    .wrap{ min-height:100%; display:flex; justify-content:center; padding:22px 16px 40px; }
+    .app{ width:min(var(--max),100%); display:flex; flex-direction:column; gap:14px; }
+
+    header{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 10px 0; }
+    .brand{ display:flex; align-items:center; gap:10px; user-select:none; }
+
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(170,255,210,.35), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(145deg, #141418, #0e0e11);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 14px 30px rgba(0,0,0,.55);
+      position:relative; overflow:hidden;
+    }
+    .logo:before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: conic-gradient(from 180deg, rgba(170,255,210,.0), rgba(170,255,210,.22), rgba(255,255,255,.10), rgba(170,255,210,0));
+      filter: blur(1px);
+      animation: spin 9s linear infinite;
+      opacity:.8;
+    }
+    /* Abstract decision glyph */
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset:8px;
+      border-radius:8px;
+      background:
+        linear-gradient(90deg,
+          transparent 48%,
+          rgba(236,236,242,.55) 49%,
+          rgba(236,236,242,.55) 51%,
+          transparent 52%
+        ),
+        linear-gradient(0deg,
+          transparent 48%,
+          rgba(236,236,242,.55) 49%,
+          rgba(236,236,242,.55) 51%,
+          transparent 52%
+        );
+      opacity:.75;
+    }
+    @keyframes spin{ to { transform: rotate(360deg); } }
+
+    .brand h1{ margin:0; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color: rgba(236,236,242,.92); }
+
+    .pillbar{ display:flex; align-items:center; gap:8px; }
+    .chip{
+      font-size:12px;
+      color: rgba(236,236,242,.86);
+      border:1px solid rgba(255,255,255,.09);
+      background: rgba(22,22,29,.62);
+      backdrop-filter: blur(10px);
+      padding:8px 10px;
+      border-radius:999px;
+      box-shadow: var(--shadow2);
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .chip:hover{ transform: translateY(-1px); border-color: rgba(170,255,210,.18); }
+    .chip:active{ transform: translateY(0px) scale(.99); }
+
+    main{ padding:0 10px; }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(16,16,18,.85), rgba(11,11,12,.75));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .panel:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(800px 500px at 20% 0%, rgba(170,255,210,.12), transparent 60%),
+        radial-gradient(700px 500px at 100% 20%, rgba(255,255,255,.08), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .panel-inner{ position:relative; padding:20px; display:flex; flex-direction:column; gap:14px; min-height:500px; }
+
+    .hero{ display:flex; flex-direction:column; gap:8px; padding-top:4px; }
+    .tag{
+      font-family: var(--mono);
+      font-size:12px;
+      color: rgba(236,236,242,.78);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(13,13,16,.6);
+      display:inline-flex;
+      width: fit-content;
+    }
+
+    .hero h2{ margin:0; font-size:26px; line-height:1.18; letter-spacing:-0.02em; }
+    .hero p{ margin:0; color: rgba(166,166,179,.95); font-size:14px; line-height:1.55; max-width:70ch; }
+
+    .progress{ height:6px; width:100%; border-radius:999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.06); overflow:hidden; }
+    .bar{ height:100%; width:0%; background: rgba(170,255,210,.32); transition: width .18s ease; }
+
+    .subtle{ font-size:12px; color: rgba(166,166,179,.92); }
+
+    .card{
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(13,13,16,.55);
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .row{ display:flex; gap:10px; flex-wrap:wrap; }
+
+    .choice{
+      flex: 1 1 180px;
+      border-radius:16px;
+      padding:12px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(22,22,29,.60);
+      color: rgba(236,236,242,.92);
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      transition: transform .12s ease, border-color .12s ease;
+      text-align:left;
+      min-height:56px;
+    }
+    .choice:hover{ transform: translateY(-1px); border-color: rgba(170,255,210,.18); }
+    .choice:active{ transform: translateY(0px) scale(.99); }
+    .choice strong{ display:block; font-size:14px; letter-spacing:.02em; }
+    .choice span{ display:block; margin-top:4px; font-size:12px; color: rgba(166,166,179,.95); line-height:1.4; }
+
+    .btnrow{ display:flex; gap:10px; margin-top:auto; }
+    .btn{
+      flex:1;
+      border-radius:16px;
+      padding:12px 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(22,22,29,.6);
+      color: rgba(236,236,242,.92);
+      font-weight:650;
+      letter-spacing:.02em;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      min-height:46px;
+      transition: transform .12s ease, border-color .12s ease, opacity .12s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(170,255,210,.18); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+    .btn.primary{ background: linear-gradient(180deg, rgba(170,255,210,.22), rgba(22,22,29,.70)); border-color: rgba(170,255,210,.30); }
+    .btn.ghost{ background: rgba(13,13,16,.35); }
+
+    .status{ letter-spacing:.10em; text-transform:uppercase; font-weight:950; font-size:40px; margin:0; }
+    .status.green{ color: rgba(170,255,210,.92); }
+    .status.amber{ color: rgba(255,214,166,.92); }
+    .status.red{ color: rgba(255,176,176,.92); }
+
+    .micro{ border-radius:16px; border:1px solid rgba(255,255,255,.08); background: rgba(16,16,18,.35); padding:12px; }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(16,16,18,.92);
+      border: 1px solid rgba(255,255,255,.10);
+      color: rgba(236,236,242,.92);
+      padding: 10px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow2);
+      display:none;
+      z-index: 60;
+      font-size: 13px;
+    }
+    .toast.show{ display:block; }
+
+    /* Modal */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.62);
+      backdrop-filter: blur(8px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .overlay.show{ display:flex; }
+    .modal{
+      width: min(620px, 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(16,16,18,.96), rgba(11,11,12,.92));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modal .mhead{ padding: 14px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .modal .mhead strong{ font-size: 12px; letter-spacing:.14em; text-transform: uppercase; color: rgba(236,236,242,.82); }
+    .modal .mbody{ padding: 16px; color: rgba(236,236,242,.90); line-height:1.55; font-size: 14px; }
+
+    @media (prefers-reduced-motion: reduce){ .logo:before{ animation:none; } .bar{ transition:none; } }
+    @media (min-width: 760px){ .hero h2{ font-size: 32px; } .panel-inner{ padding: 24px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="app">
+      <header>
+        <div class="brand" aria-label="The Mat Logic">
+          <div class="logo" aria-hidden="true"></div>
+          <h1>The Mat Logic</h1>
+        </div>
+        <div class="pillbar" id="pillbar" style="visibility: visible;">
+          <button class="chip" id="btnHow" type="button">How</button>
+          <button class="chip" id="btnReset" type="button">Reset</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel" aria-label="Competition Readiness Check">
+          <div class="panel-inner">
+            <div class="hero">
+              <span class="tag" id="tag">START</span>
+              <h2 id="title">Competition Readiness Check</h2>
+              <p id="subtitle">A calm pre-competition decision tool for BJJ athletes.</p>
+              <div class="progress" aria-label="Progress">
+                <div class="bar" id="bar" style="width: 0%;"></div>
+              </div>
+              <div class="subtle" style="margin-top:6px;">Step <span id="stepNum">1</span> of 6</div>
+            </div>
+
+            <div class="card" id="card">
+        <div class="subtle">Answer based on <b>right now</b> and the <b>past few days</b>.</div>
+        <div style="font-weight:800; letter-spacing:.06em; text-transform:uppercase;">Six questions. One status.</div>
+        <div class="subtle">Designed to reduce last-minute overthinking and protect performance.</div>
+      </div>
+
+            <div class="btnrow" id="btnrow" style="justify-content: center;">
+              <button class="btn ghost" id="back" type="button" style="display: none;">Back</button>
+              <button class="btn primary" id="next" type="button" style="flex: 0 0 220px; opacity: 1;">Start</button>
+            </div>
+
+            <div class="subtle" id="footer">Self-check only. Not medical or competitive advice.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied.</div>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="How it works">
+    <div class="modal">
+      <div class="mhead">
+        <strong>How it works</strong>
+        <button class="chip" id="btnClose" type="button">Close</button>
+      </div>
+      <div class="mbody">
+        <p>This checks <b>signals</b>, not outcomes. Answer based on <b>right now</b> and the <b>past few days</b>.</p>
+        <p>You’ll get one status:</p>
+        <ul>
+          <li><b>READY</b>: prepared and stable</li>
+          <li><b>ADJUST</b>: mixed signals to address</li>
+          <li><b>PROTECT</b>: system under stress, pull back</li>
+        </ul>
+        <p class="subtle">Self-check only. Not medical or competitive advice.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+
+    const el = {
+      tag: $("#tag"),
+      title: $("#title"),
+      subtitle: $("#subtitle"),
+      card: $("#card"),
+      next: $("#next"),
+      back: $("#back"),
+      bar: $("#bar"),
+      toast: $("#toast"),
+      btnHow: $("#btnHow"),
+      btnReset: $("#btnReset"),
+      overlay: $("#overlay"),
+      btnClose: $("#btnClose"),
+      pillbar: $("#pillbar"),
+      btnrow: $("#btnrow"),
+      stepNum: $("#stepNum"),
+    };
+
+    const state = { step: 0, answers: {} };
+
+    const QUESTIONS = [
+      {
+        key: "sleep",
+        tag: "SLEEP",
+        q: "Sleep quality (past 3 nights)",
+        choices: [
+          { pts: 2, t: "Good and consistent", s: "Stable sleep" },
+          { pts: 1, t: "Inconsistent",        s: "Up and down" },
+          { pts: 0, t: "Poor or insufficient", s: "Not enough" },
+        ]
+      },
+      {
+        key: "injury",
+        tag: "PAIN",
+        q: "Injury or pain signals",
+        choices: [
+          { pts: 2, t: "None / manageable",      s: "Not limiting" },
+          { pts: 1, t: "Minor but noticeable",   s: "Gets attention" },
+          { pts: 0, t: "Worsening or concerning", s: "Rising signal" },
+        ]
+      },
+      {
+        key: "energy",
+        tag: "ENERGY",
+        q: "Energy during recent sessions",
+        choices: [
+          { pts: 2, t: "Strong and steady", s: "Good output" },
+          { pts: 1, t: "Mixed",             s: "Varies" },
+          { pts: 0, t: "Flat or depleted",  s: "Low drive" },
+        ]
+      },
+      {
+        key: "weight",
+        tag: "STRESS",
+        q: "Weight cut / body stress",
+        choices: [
+          { pts: 2, t: "On track / not cutting", s: "Stable" },
+          { pts: 1, t: "Mildly stressful",       s: "Manageable" },
+          { pts: 0, t: "Aggressive or draining", s: "High cost" },
+        ]
+      },
+      {
+        key: "nervous",
+        tag: "STATE",
+        q: "Nervous system state",
+        choices: [
+          { pts: 2, t: "Calm and focused",        s: "Clear" },
+          { pts: 1, t: "Nervous but controlled",  s: "Contained" },
+          { pts: 0, t: "Overwhelmed or wired",    s: "Spinning" },
+        ]
+      },
+      {
+        key: "confidence",
+        tag: "TRUST",
+        q: "Confidence in current preparation",
+        choices: [
+          { pts: 2, t: "Trusting the work", s: "Solid base" },
+          { pts: 1, t: "Unsure",            s: "Some doubt" },
+          { pts: 0, t: "Doubting readiness", s: "Unsteady" },
+        ]
+      },
+    ];
+
+    function toast(msg){
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      setTimeout(() => el.toast.classList.remove('show'), 1400);
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'",'&#039;');
+    }
+
+    function setProgress(){
+      const total = QUESTIONS.length;
+      if(state.step === 0){
+        el.bar.style.width = '0%';
+        el.stepNum.textContent = '1';
+        return;
+      }
+      if(state.step >= 1 && state.step <= total){
+        const pct = Math.round(((state.step - 1) / total) * 100);
+        el.bar.style.width = pct + '%';
+        el.stepNum.textContent = String(state.step);
+        return;
+      }
+      el.bar.style.width = '100%';
+      el.stepNum.textContent = String(total);
+    }
+
+    function startScreen(){
+      el.tag.textContent = "START";
+      el.title.textContent = "Competition Readiness Check";
+      el.subtitle.textContent = "A calm pre-competition decision tool for BJJ athletes.";
+      setProgress();
+
+      el.card.innerHTML = `
+        <div class="subtle">Answer based on <b>right now</b> and the <b>past few days</b>.</div>
+        <div style="font-weight:800; letter-spacing:.06em; text-transform:uppercase;">Six questions. One status.</div>
+        <div class="subtle">Designed to reduce last-minute overthinking and protect performance.</div>
+      `;
+
+      el.btnrow.style.justifyContent = 'center';
+      el.back.style.display = 'none';
+      el.next.style.flex = '0 0 220px';
+      el.next.textContent = "Start";
+      el.next.disabled = false;
+      el.next.style.opacity = 1;
+
+      el.pillbar.style.visibility = 'visible';
+      document.body.style.overflow = '';
+    }
+
+    function questionScreen(){
+      const q = QUESTIONS[state.step - 1];
+      el.tag.textContent = q.tag;
+      el.title.textContent = q.q;
+      el.subtitle.textContent = "Tap once.";
+      setProgress();
+
+      el.btnrow.style.justifyContent = 'space-between';
+      el.back.style.display = '';
+      el.back.style.visibility = 'visible';
+      el.next.style.flex = '1';
+
+      const chosen = state.answers[q.key];
+
+      const buttons = q.choices.map(c => {
+        const selected = (chosen === c.pts);
+        const border = selected ? 'rgba(170,255,210,.30)' : 'rgba(255,255,255,.10)';
+        return `
+          <button class="choice" type="button" data-k="${q.key}" data-pts="${c.pts}" style="border-color:${border}">
+            <strong>${escapeHtml(c.t)}</strong>
+            <span>${escapeHtml(c.s)}</span>
+          </button>
+        `;
+      }).join('');
+
+      el.card.innerHTML = `<div class="row">${buttons}</div>`;
+
+      el.next.textContent = (state.step === QUESTIONS.length) ? "Get status" : "Next";
+      el.next.disabled = (typeof chosen !== 'number');
+      el.next.style.opacity = el.next.disabled ? .55 : 1;
+
+      el.card.querySelectorAll('button.choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-k');
+          const pts = Number(btn.getAttribute('data-pts'));
+          state.answers[k] = pts;
+
+          el.card.querySelectorAll('button.choice').forEach(b => b.style.borderColor = 'rgba(255,255,255,.10)');
+          btn.style.borderColor = 'rgba(170,255,210,.30)';
+
+          el.next.disabled = false;
+          el.next.style.opacity = 1;
+        });
+      });
+    }
+
+    function compute(){
+      const vals = Object.values(state.answers);
+      const total = vals.reduce((a,b) => a + (Number.isFinite(b) ? b : 0), 0);
+      const badCount = vals.filter(v => v === 0).length;
+
+      let status = 'ADJUST';
+      if(total >= 10) status = 'READY';
+      else if(total <= 5) status = 'PROTECT';
+      else status = 'ADJUST';
+
+      if(badCount >= 2) status = 'PROTECT';
+
+      let why = '';
+      let micro = '';
+      if(status === 'READY'){
+        why = "Your signals suggest you’re prepared and stable.";
+        micro = "Maintain your plan. Protect sleep and avoid unnecessary intensity.";
+      } else if(status === 'ADJUST'){
+        why = "There are mixed signals that deserve attention.";
+        micro = "Reduce intensity slightly. Prioritize rest, timing, and technical sharpness.";
+      } else {
+        why = "Your system is under stress. Protecting health and confidence matters most now.";
+        micro = "Pull back. Rest, recover, and stabilize before making further demands.";
+      }
+
+      return { status, why, micro };
+    }
+
+    async function copyText(out){
+      const text = `The Mat Logic — Competition Readiness Check\nSTATUS: ${out.status}\n${out.why}\nMicro-plan: ${out.micro}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        toast('Copied.');
+      }catch(e){
+        toast('Copy not available.');
+      }
+    }
+
+    function resultScreen(){
+      const out = compute();
+      setProgress();
+
+      el.tag.textContent = "RESULT";
+      el.title.textContent = "";
+      el.subtitle.textContent = "";
+
+      el.pillbar.style.visibility = 'hidden';
+      document.body.style.overflow = 'hidden';
+
+      el.back.style.display = 'none';
+      el.next.style.display = 'none';
+
+      const cls = (out.status === 'READY') ? 'green' : (out.status === 'ADJUST' ? 'amber' : 'red');
+
+      el.card.innerHTML = `
+        <div class="subtle" style="font-family: var(--mono);">The Mat Logic — Competition Readiness Check</div>
+        <div class="status ${cls}">${escapeHtml(out.status)}</div>
+        <div class="subtle">${escapeHtml(out.why)}</div>
+        <div class="micro">
+          <div class="subtle" style="font-family: var(--mono);">Micro-plan</div>
+          <div style="font-size:14px; line-height:1.5; margin-top:6px;">${escapeHtml(out.micro)}</div>
+        </div>
+        <div class="row" style="margin-top:6px;">
+          <button class="btn" id="copyBtn" type="button">Copy text</button>
+          <button class="btn primary" id="againBtn" type="button">Run again</button>
+        </div>
+        <div class="subtle">Self-check only. Not medical or competitive advice.</div>
+      `;
+
+      $("#copyBtn").addEventListener('click', () => copyText(out));
+      $("#againBtn").addEventListener('click', reset);
+    }
+
+    function openModal(){ el.overlay.classList.add('show'); }
+    function closeModal(){ el.overlay.classList.remove('show'); }
+
+    function reset(){
+      state.step = 0;
+      state.answers = {};
+      el.next.style.display = '';
+      el.back.style.display = '';
+      el.pillbar.style.visibility = 'visible';
+      document.body.style.overflow = '';
+      render();
+    }
+
+    function render(){
+      if(state.step === 0) return startScreen();
+      if(state.step >= 1 && state.step <= QUESTIONS.length) return questionScreen();
+      return resultScreen();
+    }
+
+    function next(){
+      if(state.step === 0){ state.step = 1; return render(); }
+
+      if(state.step >= 1 && state.step <= QUESTIONS.length){
+        const q = QUESTIONS[state.step - 1];
+        if(typeof state.answers[q.key] !== 'number') return;
+
+        if(state.step < QUESTIONS.length){ state.step += 1; return render(); }
+
+        state.step = QUESTIONS.length + 1;
+        return render();
+      }
+
+      reset();
+    }
+
+    function back(){
+      if(state.step === 0) return;
+      if(state.step === 1){ state.step = 0; return render(); }
+      if(state.step === QUESTIONS.length + 1){
+        state.step = QUESTIONS.length;
+        el.next.style.display = '';
+        el.back.style.display = '';
+        el.pillbar.style.visibility = 'visible';
+        document.body.style.overflow = '';
+        return render();
+      }
+      state.step -= 1;
+      render();
+    }
+
+    el.next.addEventListener('click', next);
+    el.back.addEventListener('click', back);
+    el.btnReset.addEventListener('click', () => { reset(); toast('Reset.'); });
+
+    el.btnHow.addEventListener('click', openModal);
+    el.btnClose.addEventListener('click', closeModal);
+    el.overlay.addEventListener('click', (e) => { if(e.target === el.overlay) closeModal(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+    reset();
+  </script>
+
+
+</body></html>
